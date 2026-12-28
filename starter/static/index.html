@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f1eb">
+    <title>QuoteVerse | The Art of Words</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+    <aside class="sidebar">
+        <a href="#" class="brand">
+            <span class="brand-symbol">Q.</span>
+            <span>QuoteVerse<small>THE ART OF WORDS</small></span>
+        </a>
+
+        <div class="sidebar-label">WORKSPACE</div>
+        <nav class="side-nav">
+            <a href="#home" class="active"><span>✳</span> Overview</a>
+            <a href="#discover"><span>✦</span> Discover</a>
+            <a href="#history-section"><span>◷</span> Quote History</a>
+            <a href="#favorites-section"><span>♡</span> Favourites</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-note">
+                <span>✧</span>
+                <p>Make room for words that inspire you.</p>
+            </div>
+            <p class="sidebar-footer">QUOTEVERSE © 2026</p>
+        </div>
+    </aside>
+
+    <main class="main-content" id="home">
+
+        <header class="topbar">
+            <div>
+                <p class="date-label">YOUR PERSONAL INSPIRATION SPACE</p>
+                <h1>Good words. Better days.</h1>
+            </div>
+            <div class="topbar-right">
+                <span class="edition-tag">✦ DAILY EDITION</span>
+            </div>
+        </header>
+
+        <section class="welcome-section">
+            <div class="welcome-copy">
+                <span class="eyebrow">A MOMENT FOR YOURSELF</span>
+                <h2>Discover words<br>that <em>move</em> you.</h2>
+                <p>A thoughtfully curated space for meaningful words, fresh perspectives and everyday inspiration.</p>
+                <a href="#discover" class="text-link">EXPLORE YOUR INSPIRATION <span>↗</span></a>
+            </div>
+            <div class="welcome-art">
+                <div class="art-circle circle-one"></div>
+                <div class="art-circle circle-two"></div>
+                <div class="art-quote">“</div>
+                <div class="art-caption">WORDS<br>MATTER.</div>
+                <span class="art-star">✳</span>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+            <article class="stat-card">
+                <span class="stat-icon">✦</span>
+                <p>TOTAL QUOTES</p>
+                <strong id="quote-count">0</strong>
+                <small>Your inspiration collection</small>
+            </article>
+            <article class="stat-card">
+                <span class="stat-icon">♡</span>
+                <p>FAVOURITES</p>
+                <strong id="favorite-count">0</strong>
+                <small>Words worth keeping</small>
+            </article>
+            <article class="stat-card">
+                <span class="stat-icon">◷</span>
+                <p>HISTORY</p>
+                <strong id="history-count">0</strong>
+                <small>Your recently discovered quotes</small>
+            </article>
+        </section>
+
+        <section class="featured-section" id="discover">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">THE MOMENT'S HIGHLIGHT</span>
+                    <h2>Today's inspiration</h2>
+                </div>
+                <span class="section-number">01 / INSPIRE</span>
+            </div>
+
+            <div class="featured-card">
+                <div class="featured-top">
+                    <span>✳ &nbsp; A THOUGHT TO REMEMBER</span>
+                    <span class="featured-date">QUOTEVERSE COLLECTION</span>
+                </div>
+
+                <div class="quote-placeholder" id="quote-placeholder">
+                    <span class="placeholder-mark">“</span>
+                    <h3>Your next favourite quote<br>is waiting to be discovered.</h3>
+                    <p>Take a moment. Find a little inspiration.</p>
+                </div>
+
+                <figure class="quote" id="quote" hidden>
+                    <blockquote id="quote-text"></blockquote>
+                    <figcaption id="quote-author"></figcaption>
+                </figure>
+
+                <div class="featured-actions">
+                    <button id="next" class="primary-button">✦ &nbsp; Discover a quote</button>
+                    <div class="secondary-actions">
+                        <button id="copy-button" class="icon-button" disabled>▢ &nbsp; Copy</button>
+                        <button id="favorite-button" class="icon-button" disabled>♡ &nbsp; Save</button>
+                    </div>
+                </div>
+                <p id="message" class="message" role="status"></p>
+            </div>
+        </section>
+
+        <section class="history-section" id="history-section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">YOUR READING JOURNEY</span>
+                    <h2>Recently discovered</h2>
+                </div>
+                <span class="section-number">02 / HISTORY</span>
+            </div>
+
+            <div class="section-toolbar">
+                <p>Revisit the words you've collected along the way.</p>
+                <input type="search" id="history-search" placeholder="Search quotes or authors...">
+            </div>
+
+            <ol id="history" class="history-list"></ol>
+            <p id="history-empty" class="empty-state" hidden>No matching quotes yet. Discover some inspiration first.</p>
+        </section>
+
+        <section class="favorites-section" id="favorites-section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">SAVED WITH MEANING</span>
+                    <h2>Your favourites</h2>
+                </div>
+                <span class="section-number">03 / COLLECTION</span>
+            </div>
+
+            <div id="favorites-list" class="favorites-grid"></div>
+            <p id="favorites-empty" class="empty-state">Your favourite quotes will appear here. Save the words that speak to you.</p>
+        </section>
+
+        <footer class="main-footer">
+            <a href="#home" class="footer-brand">QuoteVerse<span>.</span></a>
+            <p>Designed for people who find meaning in words.</p>
+            <span>MADE WITH PURPOSE · 2026</span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
